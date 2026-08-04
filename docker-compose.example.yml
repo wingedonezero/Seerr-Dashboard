@@ -1,0 +1,15 @@
+# Seerr Dashboard — example deployment (Portainer stack).
+# First open of http://<host>:8423 shows a setup screen: enter the Seerr URL
+# + API key once and it's saved in /config for every device.
+services:
+  seerr-dashboard:
+    image: ghcr.io/wingedonezero/seerr-dashboard:latest
+    container_name: seerr-dashboard
+    restart: unless-stopped
+    ports:
+      - "8423:8423"
+    volumes:
+      - /srv/appdata/seerr-dashboard:/config   # settings + marks live here (survives updates)
+    # environment:
+    #   - PORT=8423          # listen port inside the container (default 8423)
+    #   - CONFIG_DIR=/config # where settings/marks are stored (default /config)

@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "seerr-dashboard",
+      "url": "http://localhost:8425",
+      "port": 8425
+    }
+  ]
+}
